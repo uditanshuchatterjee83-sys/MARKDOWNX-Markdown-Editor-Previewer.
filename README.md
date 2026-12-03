@@ -1,61 +1,68 @@
-# MARKDOWNX — Markdown Editor & Previewer
+# MARKDOWNX
 
-A fast, distraction-free, client-side Markdown writing environment built for developers, technical writers, students, and documentation creators. Write Markdown with live syntax highlighting and preview the sanitized, formatted output instantaneously—entirely inside your browser.
+**A fast, local-first Markdown editor and live previewer that runs entirely in your browser.**
 
-**Live Demo:** [https://markdownx-markdown-editor-previewer.vercel.app/](https://markdownx-markdown-editor-previewer.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-markdownx.vercel.app-2563EB?style=for-the-badge)](https://markdownx-markdown-editor-previewer.vercel.app/)
+[![React 19](https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+
+**Live Application:** [https://markdownx-markdown-editor-previewer.vercel.app/](https://markdownx-markdown-editor-previewer.vercel.app/)
 
 ---
 
-## Overview
+## Why MARKDOWNX?
 
-MARKDOWNX runs 100% locally in the browser with zero backend servers, databases, accounts, or remote CDN dependencies. All fonts, syntax parsers, document storage, and export pipelines are bundled into the application so your drafts stay private on your device and remain responsive even on large documents.
+MARKDOWNX is built for developers, technical writers, students, and documentation authors who want a clean, private, zero-latency writing environment. Every new visitor starts with a fresh, blank workspace—no pre-cluttered screens, no sign-ups, no backend servers, and no external API calls. All parsing, sanitization, typography, document management, and exports happen locally in the browser.
 
-## Key Features
+---
 
-### Live Split-Screen Editing
-- **CodeMirror 6 Editor:** Full Markdown and fenced code-block syntax highlighting, optional line numbers, word wrap, cursor tracking (`Ln`, `Col`, selection length), and full Undo/Redo history.
-- **Instant Live Preview:** Real-time GitHub Flavored Markdown (GFM) rendering with adaptive debouncing for very large documents (>20,000 characters) and independent panel scrolling.
-- **Resizable Workspace:** Drag the vertical divider (or resize via keyboard arrow keys) between 25% and 75%, double-click to reset to your default split ratio, or switch between **Editor**, **Split**, and **Preview** views.
-- **Formatting Toolbar:** Selection-aware toolbar for Headings (`H1`–`H6`), Bold, Italic, Strikethrough, Inline Code, Code Blocks, Ordered/Unordered/Task Lists, Blockquotes, Links, Images, Tables, and Horizontal Rules.
+## Features
 
-### Comprehensive Markdown Support
-- Headings (`H1`–`H6`) with clear typographic hierarchy
-- Paragraphs, bold, italic, bold-italic, and strikethrough text
-- Nested ordered and unordered lists
-- GitHub Flavored Markdown task lists (`- [x]` / `- [ ]`)
-- Responsive tables with column alignment and horizontal scrolling
-- Nested blockquotes
-- Inline code and fenced code blocks with language headers and preserved whitespace
-- Safe external links and responsive images with graceful broken-image fallbacks
+### Real-Time Editing & Split Preview
+- **CodeMirror 6 Editor:** Syntax-highlighted Markdown and fenced code blocks, optional line numbers, word wrap, cursor position tracking (`Ln`, `Col`, selection count), and full Undo/Redo history.
+- **Instant Live Preview:** GitHub Flavored Markdown (GFM) rendering with adaptive debouncing for large documents (>20,000 characters) and independent scrolling per pane.
+- **Resizable Split Workspace:** Drag the vertical divider (25%–75%) or adjust via keyboard arrow keys, double-click to reset, or switch between **Editor**, **Split**, and **Preview** views (with a responsive tab switcher on mobile).
+- **Selection-Aware Formatting Toolbar:** One-click syntax insertion and selection wrapping for Headings (`H1`–`H6`), Bold, Italic, Strikethrough, Inline Code, Code Blocks, Ordered/Unordered/Task Lists, Blockquotes, Links, Images, Tables, and Horizontal Rules.
+
+### Full Markdown Syntax Support
+- Headings (`H1`–`H6`) with structured typographic hierarchy
+- Paragraphs, **bold**, *italic*, ***bold italic***, and ~~strikethrough~~
+- Nested ordered lists, unordered lists, and GFM task lists (`- [x]` / `- [ ]`)
+- Aligned tables with responsive horizontal scrolling
+- Single and nested blockquotes
+- Inline code and fenced code blocks with language headers and preserved indentation
+- External links with safe navigation attributes and responsive images with graceful broken-image fallbacks
 - Horizontal rules
 
 ### Local Document Management
-- **Document Library:** Create, search, open, rename, and delete documents stored in browser `LocalStorage`.
-- **Auto-Save & Unsaved Guards:** Debounced automatic saving with configurable delay, visual save status indicators, and confirmation prompts before discarding unsaved edits.
-- **Storage Capacity Monitor:** Displays approximate `LocalStorage` usage, warns when nearing capacity, and offers a confirmed **Clear All** option.
-- **Clean Fresh Start & On-Demand Sample Guide:** Every new user starts with a pristine blank workspace and empty library, with one-click buttons to import a `.md` file or load the built-in Markdown syntax guide whenever desired.
+- **Clean Fresh Start:** Every new user begins with a blank draft and an empty library, with one-click options to import a `.md` file or load the built-in Markdown sample guide on demand.
+- **Document Library:** Create, search, open, rename, and delete locally saved documents in `LocalStorage`.
+- **Auto-Save & Unsaved Change Guards:** Configurable debounced auto-save with clear status indicators and confirmation prompts before discarding unsaved work.
+- **Storage Monitor:** Tracks approximate `LocalStorage` usage, alerts when nearing browser capacity, and supports confirmed **Clear All** resets.
 
-### File Import & Multi-Format Export
-- **Import Markdown:** Open local `.md` and `.markdown` files directly via the browser File API (no server uploads).
-- **Download Markdown:** Export the raw UTF-8 `.md` file using a sanitized filename derived from the document title.
-- **Export Standalone HTML:** Generate a self-contained, styled, sanitized `.html` document ready for sharing or publishing.
-- **Export PDF / Print:** Uses a dedicated print-friendly stylesheet (`@media print`) with proper margins, page-break handling, and table/code wrapping through the browser's native print dialog.
+### Import & Multi-Format Export
+- **Import Markdown (`.md`, `.markdown`):** Read files locally via the browser File API with extension and size validation.
+- **Download Markdown (`.md`):** Download UTF-8 Markdown with sanitized filenames derived from the document title.
+- **Export Standalone HTML (`.html`):** Generate a clean, styled, sanitized, self-contained HTML file.
+- **Export PDF / Print:** Print-optimized layout (`@media print`) with proper margins, page-break handling, and table/code wrapping through the native browser print dialog.
 
-### Personalization & Live Statistics
-- **Light & Dark Themes:** Persistent theme toggle with automatic system preference detection on first visit.
-- **Workspace Settings:** Customize editor font size and font family (`JetBrains Mono`, system monospace, `Plus Jakarta Sans`, `Source Serif 4`), preview font size, preview typography (`Sans`, `Editorial Serif`, `Monospace`), reading width, line numbers, word wrap, toolbar visibility, default split ratio, and auto-save interval.
-- **Live Document Metrics:** Real-time word count, character count (total and excluding spaces), line count, cursor position, and estimated reading time.
+### Themes, Customization & Live Metrics
+- **Light & Dark Modes:** Persistent theme switching with automatic OS theme detection on first visit.
+- **Workspace Preferences:** Customize editor font size and font family (`JetBrains Mono`, system monospace, `Plus Jakarta Sans`, `Source Serif 4`), preview font size, preview typography (`Sans`, `Editorial Serif`, `Monospace`), reading width, line numbers, word wrap, toolbar visibility, default split ratio, and auto-save delay.
+- **Live Statistics:** Real-time word count, character count (with and without spaces), line count, cursor coordinates, and estimated reading time.
 
 ---
 
-## Security Architecture
+## Security
 
-MARKDOWNX treats all typed and imported Markdown content as untrusted input:
+MARKDOWNX treats all typed and imported Markdown as untrusted input:
 
-- **Strict HTML Sanitization:** Every rendered preview and exported HTML document passes through `DOMPurify` with an explicit tag and attribute allowlist. Tags such as `<script>`, `<iframe>`, `<object>`, `<embed>`, `<svg>`, `<style>`, `<form>`, and `<input>` as well as inline `on*` event handlers are stripped.
-- **Safe URL Validation:** Links and image sources are validated against strict protocol allowlists (`http:`, `https:`, `mailto:`, relative paths, and fragments for links; `http:`, `https:`, and raster `data:image/*` for images). Unsafe schemes including `javascript:`, `vbscript:`, and `data:image/svg+xml` are blocked.
-- **Safe External Navigation & Privacy:** External links receive `target="_blank"` and `rel="noopener noreferrer nofollow"`. Images include `referrerpolicy="no-referrer"` and `loading="lazy"`.
-- **Local-Only Processing:** Zero external API requests, zero remote fonts or CDN scripts, and no `eval()` usage.
+- **DOMPurify Sanitization:** All rendered HTML (in both Live Preview and HTML/Print exports) is filtered through `DOMPurify` using strict tag and attribute allowlists. Executable tags (`<script>`, `<iframe>`, `<object>`, `<embed>`, `<svg>`, `<style>`, `<form>`, `<input>`) and inline `on*` event handlers are stripped.
+- **URL Protocol Allowlisting:** Unsafe schemes (`javascript:`, `vbscript:`, `data:text/html`, `data:image/svg+xml`) are blocked across links and images.
+- **Safe Links & Privacy:** External links automatically receive `target="_blank" rel="noopener noreferrer nofollow"`, and images enforce `referrerpolicy="no-referrer"` and `loading="lazy"`.
+- **100% Client-Side & Self-Contained:** Zero external API calls, zero analytics, zero remote CDN fonts or scripts, and no `eval()`.
 
 ---
 
@@ -70,19 +77,21 @@ MARKDOWNX treats all typed and imported Markdown content as untrusted input:
 | `Ctrl / Cmd + K` | Insert Markdown link |
 | `Ctrl / Cmd + S` | Save document locally |
 | `Ctrl / Cmd + Z` | Undo |
-| `Ctrl / Cmd + Y` / `Ctrl / Cmd + Shift + Z` | Redo |
-| `Left / Right Arrow` *(on split divider)* | Adjust panel split width |
-| `Home` *(on split divider)* | Reset split width to default |
+| `Ctrl / Cmd + Y` or `Ctrl / Cmd + Shift + Z` | Redo |
+| `Left / Right Arrow` *(divider focused)* | Resize split panels |
+| `Home` *(divider focused)* | Reset split panels to default |
 
 ---
 
 ## Tech Stack
 
-- **Frontend:** React 19, TypeScript, Vite
-- **Styling & Icons:** Tailwind CSS v4, CSS Custom Properties, Lucide React
-- **Editor:** CodeMirror 6 (`@codemirror/state`, `@codemirror/view`, `@codemirror/commands`, `@codemirror/language`, `@codemirror/lang-markdown`, `@codemirror/language-data`, `@lezer/highlight`)
-- **Markdown & Security:** `marked`, `dompurify`
-- **Bundled Typography:** `@fontsource/plus-jakarta-sans`, `@fontsource/jetbrains-mono`, `@fontsource/source-serif-4`
+| Layer | Technologies |
+| :--- | :--- |
+| **Framework** | React 19, TypeScript, Vite |
+| **Editor** | CodeMirror 6 (`@codemirror/state`, `@codemirror/view`, `@codemirror/commands`, `@codemirror/language`, `@codemirror/lang-markdown`, `@codemirror/language-data`, `@lezer/highlight`) |
+| **Markdown & Security** | `marked`, `dompurify` |
+| **Styling & Icons** | Tailwind CSS v4, CSS Custom Properties, `lucide-react` |
+| **Bundled Fonts** | `@fontsource/plus-jakarta-sans`, `@fontsource/jetbrains-mono`, `@fontsource/source-serif-4` |
 
 ---
 
@@ -91,79 +100,71 @@ MARKDOWNX treats all typed and imported Markdown content as untrusted input:
 ```text
 src/
 ├── components/
-│   ├── ConfirmDialog.tsx       # Accessible confirmation modal for destructive & unsaved actions
-│   ├── DocumentLibrary.tsx     # Local document manager, search, rename, delete, storage monitor
-│   ├── DocumentToolbar.tsx     # Document title input, undo/redo, live stats, view switcher
+│   ├── ConfirmDialog.tsx       # Confirmation modal for destructive & unsaved actions
+│   ├── DocumentLibrary.tsx     # Local document manager, search, rename, delete, storage meter
+│   ├── DocumentToolbar.tsx     # Editable title, undo/redo, live stats, view mode switcher
 │   ├── EditorToolbar.tsx       # Selection-aware Markdown formatting buttons
-│   ├── ExportMenu.tsx          # Dropdown for HTML, PDF/Print, .md download, and .md import
-│   ├── MarkdownEditor.tsx      # Isolated CodeMirror 6 wrapper with dynamic compartments
-│   ├── MarkdownPreview.tsx     # Sanitized live preview with broken-image fallback handling
-│   ├── Navbar.tsx              # Top navigation bar and mobile action drawer
+│   ├── ExportMenu.tsx          # Export HTML, PDF/Print, .md download, and local .md import
+│   ├── MarkdownEditor.tsx      # Isolated CodeMirror 6 editor with dynamic compartments
+│   ├── MarkdownPreview.tsx     # Sanitized live preview, welcome state, broken-image fallback
+│   ├── Navbar.tsx              # Top navigation bar and responsive mobile menu
 │   ├── NewDocumentDialog.tsx   # Modal for creating named blank documents
-│   ├── SettingsPanel.tsx       # Slide-over workspace & typography preferences panel
-│   ├── StatusBar.tsx           # Bottom status bar with cursor, counts, and save indicator
-│   └── Toast.tsx               # Accessible toast notification stack
+│   ├── SettingsPanel.tsx       # Slide-over workspace, typography, and auto-save preferences
+│   ├── StatusBar.tsx           # Bottom status bar with cursor, counts, and save state
+│   └── Toast.tsx               # Accessible toast notification system
 ├── hooks/
 │   ├── useAutoSave.ts          # Debounced inactivity auto-save hook
-│   ├── useDocumentStats.ts     # Word, character, line, and reading-time calculations
-│   ├── useLocalStorage.ts      # Persistent state hook with safe JSON merging
-│   ├── useMarkdown.ts          # Memoized parser hook with adaptive large-doc debounce
-│   └── useTheme.ts             # Light/Dark theme manager synced with system preferences
+│   ├── useDocumentStats.ts     # Word, character, line, and reading-time metrics
+│   ├── useLocalStorage.ts      # Persistent JSON state hook with error callbacks
+│   ├── useMarkdown.ts          # Memoized Markdown rendering with large-document debounce
+│   └── useTheme.ts             # Light/Dark theme hook synced with system preferences
 ├── services/
-│   ├── documentService.ts      # LocalStorage document CRUD and workspace initialization
-│   ├── exportService.ts        # .md download, standalone HTML builder, and File API import
-│   ├── markdownService.ts      # Marked GFM renderer piped through DOMPurify
-│   └── storageService.ts       # Safe LocalStorage wrapper with quota & capacity tracking
+│   ├── documentService.ts      # LocalStorage document CRUD and fresh-start initialization
+│   ├── exportService.ts        # .md download, standalone HTML export, and File API import
+│   ├── markdownService.ts      # Marked GFM parser piped through DOMPurify
+│   └── storageService.ts       # Safe LocalStorage wrapper with quota & usage tracking
 ├── types/
-│   ├── document.ts             # Document, cursor, stats, save status, and toast interfaces
-│   └── settings.ts             # Editor/preview configuration types and font stacks
+│   ├── document.ts             # Document, cursor, stats, save status, and toast types
+│   └── settings.ts             # Workspace settings types, defaults, and font stacks
 ├── utils/
-│   ├── filenameUtils.ts        # Filename sanitization and document title validation
-│   ├── markdownUtils.ts        # Default sample document and CodeMirror formatting commands
+│   ├── filenameUtils.ts        # Filename sanitization and title validation
+│   ├── markdownUtils.ts        # On-demand sample guide and CodeMirror formatting helpers
 │   └── sanitizeHtml.ts         # DOMPurify configuration and URL protocol validation
-├── App.tsx                     # Root split-screen workspace and print-view orchestration
-├── index.css                   # Theme tokens, CodeMirror styling, preview typography, print CSS
+├── App.tsx                     # Split-screen workspace, resizable layout, and print view
+├── index.css                   # Theme variables, CodeMirror styles, preview & print CSS
 └── main.tsx                    # Entry point and bundled font imports
 ```
 
 ---
 
-## Getting Started
+## Local Development
 
 ### Prerequisites
-
 - Node.js 18+ (or Bun)
-- npm, pnpm, yarn, or bun
 
-### Installation & Local Development
+### Setup
 
 ```bash
-# 1. Clone the repository
-git clone <repository-url>
-cd markdownx
-
-# 2. Install dependencies
+# Install dependencies
 npm install
 
-# 3. Start the development server
+# Start the development server (http://localhost:3000)
 npm run dev
 ```
 
-The application will be available at `http://localhost:3000`.
-
-### Available Scripts
+### Scripts
 
 | Command | Description |
 | :--- | :--- |
-| `npm run dev` | Start the Vite development server on port `3000` |
-| `npm run build` | Build the production bundle into `dist/` |
+| `npm run dev` | Run Vite dev server on port `3000` |
+| `npm run build` | Compile production static bundle into `dist/` |
 | `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run TypeScript type checking (`tsc --noEmit`) |
+| `npm run lint` | Run TypeScript static type check (`tsc --noEmit`) |
 
 ---
 
 ## Deployment
 
-MARKDOWNX is a static single-page application that builds directly to `dist/` via `npm run build` and can be hosted on any static platform (such as Vercel, Netlify, Cloudflare Pages, or GitHub Pages) with no server configuration or environment variables required.
+MARKDOWNX builds into a static SPA (`dist/`) with no backend or environment variables required, making it ready for instant deployment on Vercel, Netlify, Cloudflare Pages, or GitHub Pages.
 
-Live deployment: [https://markdownx-markdown-editor-previewer.vercel.app/](https://markdownx-markdown-editor-previewer.vercel.app/)
+- **Production URL:** [https://markdownx-markdown-editor-previewer.vercel.app/](https://markdownx-markdown-editor-previewer.vercel.app/)
