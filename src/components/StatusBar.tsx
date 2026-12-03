@@ -18,13 +18,20 @@ export function StatusBar({
   isEmpty,
   lastSavedAt,
 }: StatusBarProps) {
-  const editingLabel = isEmpty ? 'Empty document' : 'Editing';
+  const editingLabel = isEmpty ? 'Ready' : 'Editing';
 
   const savedTime = lastSavedAt
     ? new Date(lastSavedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     : '';
 
   const renderLocalStatus = () => {
+    if (saveStatus === 'idle') {
+      return (
+        <span className="inline-flex items-center gap-1 text-[var(--text-muted)]">
+          <span>Not saved yet</span>
+        </span>
+      );
+    }
     if (saveStatus === 'saving') {
       return (
         <span className="inline-flex items-center gap-1 text-[var(--text-secondary)]">

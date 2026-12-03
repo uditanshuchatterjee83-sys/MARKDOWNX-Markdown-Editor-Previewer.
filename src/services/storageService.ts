@@ -4,6 +4,7 @@ export const STORAGE_KEYS = {
   SETTINGS: 'markdownx:settings:v1',
   THEME: 'markdownx:theme:v1',
   INITIALIZED: 'markdownx:initialized:v1',
+  FRESH_START_MIGRATED: 'markdownx:fresh-start-migrated:v1',
 } as const;
 
 // Standard browser LocalStorage quota is ~5 MB (approx. 5,242,880 bytes)

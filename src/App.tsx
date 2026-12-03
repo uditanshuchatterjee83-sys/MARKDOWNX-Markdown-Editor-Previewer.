@@ -26,6 +26,7 @@ import { useLocalStorage } from './hooks/useLocalStorage';
 import { useMarkdown } from './hooks/useMarkdown';
 import { useTheme } from './hooks/useTheme';
 import {
+  clearActiveDocumentId,
   clearAllDocumentRecords,
   createDocumentObject,
   createSampleDocument,
@@ -110,9 +111,11 @@ export default function App() {
   const [content, setContent] = useState<string>(initialWorkspace.activeDocument.content);
   const [title, setTitle] = useState<string>(initialWorkspace.activeDocument.title);
 
-  const [saveStatus, setSaveStatus] = useState<SaveStatus>('saved');
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>(
+    initialWorkspace.isPersisted ? 'saved' : 'idle'
+  );
   const [lastSavedAt, setLastSavedAt] = useState<string | null>(
-    initialWorkspace.activeDocument.updatedAt
+    initialWorkspace.isPersisted ? initialWorkspace.activeDocument.updatedAt : null
   );
   const [storageInfo, setStorageInfo] = useState<StorageUsageInfo>(() => getStorageUsageInfo());
 
@@ -307,13 +310,17 @@ export default function App() {
     [hasUnsavedChanges, persistCurrentDocument, title]
   );
 
-  const switchToDocument = useCallback((doc: MarkdownDocument) => {
+  const switchToDocument = useCallback((doc: MarkdownDocument, persisted = true) => {
     setActiveDoc(doc);
     setTitle(doc.title);
     setContent(doc.content);
-    setLastSavedAt(doc.updatedAt);
-    setSaveStatus('saved');
-    setActiveDocumentId(doc.id);
+    setLastSavedAt(persisted ? doc.updatedAt : null);
+    setSaveStatus(persisted ? 'saved' : 'idle');
+    if (persisted) {
+      setActiveDocumentId(doc.id);
+    } else {
+      clearActiveDocumentId();
+    }
     window.setTimeout(() => editorRef.current?.focus(), 30);
   }, []);
 
@@ -378,16 +385,9 @@ export default function App() {
 
   const handleClearSample = useCallback(() => {
     const blank = createDocumentObject('Untitled Document', '');
-    try {
-      const updatedList = saveDocumentRecord(documents, blank);
-      setDocuments(updatedList);
-      switchToDocument(blank);
-      refreshStorageInfo();
-      pushToast('info', 'Blank document ready', 'Started a fresh Markdown document.');
-    } catch {
-      switchToDocument(blank);
-    }
-  }, [documents, pushToast, refreshStorageInfo, switchToDocument]);
+    switchToDocument(blank, false);
+    pushToast('info', 'Blank document ready', 'Started a fresh Markdown document.');
+  }, [pushToast, switchToDocument]);
 
   const handleRenameInLibrary = useCallback(
     (id: string, newTitle: string) => {
@@ -428,13 +428,12 @@ export default function App() {
             const remaining = deleteDocumentRecord(documents, doc.id);
             if (remaining.length === 0) {
               const fresh = createDocumentObject('Untitled Document', '');
-              const seeded = saveDocumentRecord([], fresh);
-              setDocuments(seeded);
-              switchToDocument(fresh);
+              setDocuments([]);
+              switchToDocument(fresh, false);
             } else {
               setDocuments(remaining);
               if (doc.id === activeDoc.id) {
-                switchToDocument(remaining[0]);
+                switchToDocument(remaining[0], true);
               }
             }
             refreshStorageInfo();
@@ -464,9 +463,8 @@ export default function App() {
         try {
           clearAllDocumentRecords();
           const fresh = createDocumentObject('Untitled Document', '');
-          const seeded = saveDocumentRecord([], fresh);
-          setDocuments(seeded);
-          switchToDocument(fresh);
+          setDocuments([]);
+          switchToDocument(fresh, false);
           warnedStorageCapacityRef.current = false;
           refreshStorageInfo();
           pushToast('success', 'Library cleared', 'All saved documents were removed.');
@@ -843,6 +841,7 @@ export default function App() {
                   typography={settings.previewTypography}
                   maxWidth={settings.previewMaxWidth}
                   onLoadSample={handleLoadSampleDocument}
+                  onImportClick={handleTriggerImport}
                 />
               </div>
             </section>

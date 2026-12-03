@@ -1,8 +1,10 @@
 import type { MarkdownDocument } from '../types/document';
 import { SAMPLE_DOCUMENT_CONTENT, SAMPLE_DOCUMENT_TITLE } from '../utils/markdownUtils';
 import {
+  isLocalStorageAvailable,
   readStorageJson,
   readStorageString,
+  removeStorageKey,
   STORAGE_KEYS,
   writeStorageJson,
   writeStorageString,
@@ -66,10 +68,42 @@ export function createSampleDocument(): MarkdownDocument {
 export function initializeWorkspaceDocuments(): {
   documents: MarkdownDocument[];
   activeDocument: MarkdownDocument;
+  isPersisted: boolean;
   storageWarning?: string;
 } {
-  const existing = loadAllDocuments();
-  const wasInitialized = readStorageString(STORAGE_KEYS.INITIALIZED) === 'true';
+  if (!isLocalStorageAvailable()) {
+    return {
+      documents: [],
+      activeDocument: createDocumentObject('Untitled Document', ''),
+      isPersisted: false,
+      storageWarning:
+        'Local storage is unavailable. Your document will stay active for this session.',
+    };
+  }
+
+  let existing = loadAllDocuments();
+
+  // One-time cleanup if a previous build auto-seeded the untouched default sample document
+  const migrated = readStorageString(STORAGE_KEYS.FRESH_START_MIGRATED) === 'true';
+  if (!migrated) {
+    const isUntouchedLegacySample =
+      existing.length === 1 &&
+      existing[0].isSample === true &&
+      existing[0].title === SAMPLE_DOCUMENT_TITLE &&
+      existing[0].content === SAMPLE_DOCUMENT_CONTENT;
+
+    if (isUntouchedLegacySample) {
+      removeStorageKey(STORAGE_KEYS.DOCUMENTS);
+      removeStorageKey(STORAGE_KEYS.ACTIVE_DOC_ID);
+      existing = [];
+    }
+
+    try {
+      writeStorageString(STORAGE_KEYS.FRESH_START_MIGRATED, 'true');
+    } catch {
+      // Non-fatal
+    }
+  }
 
   if (existing.length > 0) {
     const savedActiveId = readStorageString(STORAGE_KEYS.ACTIVE_DOC_ID);
@@ -77,32 +111,15 @@ export function initializeWorkspaceDocuments(): {
     return {
       documents: existing,
       activeDocument: matched,
+      isPersisted: true,
     };
   }
 
-  // First visit (or empty library): seed the helpful sample Markdown document
-  const initialDoc = wasInitialized
-    ? createDocumentObject('Untitled Document', '')
-    : createSampleDocument();
-
-  const documents = [initialDoc];
-  let storageWarning: string | undefined;
-
-  try {
-    persistAllDocuments(documents);
-    writeStorageString(STORAGE_KEYS.ACTIVE_DOC_ID, initialDoc.id);
-    writeStorageString(STORAGE_KEYS.INITIALIZED, 'true');
-  } catch (err) {
-    storageWarning =
-      err instanceof Error
-        ? err.message
-        : 'Local storage is unavailable. Your document will stay active for this session.';
-  }
-
+  // Every new user starts with a clean, blank workspace without pre-filled documents
   return {
-    documents,
-    activeDocument: initialDoc,
-    storageWarning,
+    documents: [],
+    activeDocument: createDocumentObject('Untitled Document', ''),
+    isPersisted: false,
   };
 }
 
@@ -148,7 +165,12 @@ export function deleteDocumentRecord(
   id: string
 ): MarkdownDocument[] {
   const nextDocs = existingDocuments.filter((doc) => doc.id !== id);
-  persistAllDocuments(nextDocs);
+  if (nextDocs.length === 0) {
+    removeStorageKey(STORAGE_KEYS.DOCUMENTS);
+    removeStorageKey(STORAGE_KEYS.ACTIVE_DOC_ID);
+  } else {
+    persistAllDocuments(nextDocs);
+  }
   return nextDocs;
 }
 
@@ -160,8 +182,13 @@ export function setActiveDocumentId(id: string): void {
   }
 }
 
+export function clearActiveDocumentId(): void {
+  removeStorageKey(STORAGE_KEYS.ACTIVE_DOC_ID);
+}
+
 export function clearAllDocumentRecords(): void {
-  persistAllDocuments([]);
+  removeStorageKey(STORAGE_KEYS.DOCUMENTS);
+  removeStorageKey(STORAGE_KEYS.ACTIVE_DOC_ID);
   try {
     writeStorageString(STORAGE_KEYS.INITIALIZED, 'true');
   } catch {

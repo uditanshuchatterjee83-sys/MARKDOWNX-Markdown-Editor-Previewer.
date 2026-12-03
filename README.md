@@ -33,7 +33,7 @@ MARKDOWNX runs 100% locally in the browser with zero backend servers, databases,
 - **Document Library:** Create, search, open, rename, and delete documents stored in browser `LocalStorage`.
 - **Auto-Save & Unsaved Guards:** Debounced automatic saving with configurable delay, visual save status indicators, and confirmation prompts before discarding unsaved edits.
 - **Storage Capacity Monitor:** Displays approximate `LocalStorage` usage, warns when nearing capacity, and offers a confirmed **Clear All** option.
-- **Built-In Sample Guide:** First-time visitors start with a ready-to-explore Markdown syntax guide that can be cleared with one click.
+- **Clean Fresh Start & On-Demand Sample Guide:** Every new user starts with a pristine blank workspace and empty library, with one-click buttons to import a `.md` file or load the built-in Markdown syntax guide whenever desired.
 
 ### File Import & Multi-Format Export
 - **Import Markdown:** Open local `.md` and `.markdown` files directly via the browser File API (no server uploads).

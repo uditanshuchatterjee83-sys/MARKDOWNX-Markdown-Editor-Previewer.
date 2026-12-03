@@ -73,6 +73,13 @@ export function DocumentToolbar({
   };
 
   const renderSaveIndicator = () => {
+    if (saveStatus === 'idle') {
+      return (
+        <span className="inline-flex items-center gap-1 text-[var(--text-muted)] whitespace-nowrap">
+          <span>New draft</span>
+        </span>
+      );
+    }
     if (saveStatus === 'saving') {
       return (
         <span className="inline-flex items-center gap-1 text-[var(--text-secondary)] whitespace-nowrap">

@@ -1,4 +1,4 @@
-import { AlertTriangle, FileText } from 'lucide-react';
+import { AlertTriangle, FileText, FileUp, Sparkles } from 'lucide-react';
 import { memo, useEffect, useRef } from 'react';
 import {
   PREVIEW_FONT_STACKS,
@@ -14,6 +14,7 @@ interface MarkdownPreviewProps {
   typography: PreviewTypography;
   maxWidth: PreviewMaxWidth;
   onLoadSample?: () => void;
+  onImportClick?: () => void;
 }
 
 const MAX_WIDTH_CLASSES: Record<PreviewMaxWidth, string> = {
@@ -30,6 +31,7 @@ function MarkdownPreviewComponent({
   typography,
   maxWidth,
   onLoadSample,
+  onImportClick,
 }: MarkdownPreviewProps) {
   const articleRef = useRef<HTMLElement | null>(null);
 
@@ -85,20 +87,46 @@ function MarkdownPreviewComponent({
           <FileText className="h-5 w-5" aria-hidden="true" />
         </div>
         <h2 className="text-base font-semibold text-[var(--text-primary)]">
-          Live Preview
+          Ready to write
         </h2>
         <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
-          Your formatted document appears here in real time as you type Markdown in the editor.
+          Start typing Markdown in the editor to see your formatted document render here in real time.
         </p>
-        {onLoadSample && (
-          <button
-            type="button"
-            onClick={onLoadSample}
-            className="mt-5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)] whitespace-nowrap"
-          >
-            Load Sample Guide
-          </button>
+
+        {(onImportClick || onLoadSample) && (
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+            {onImportClick && (
+              <button
+                type="button"
+                onClick={onImportClick}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)] whitespace-nowrap"
+              >
+                <FileUp className="h-3.5 w-3.5 text-[var(--text-secondary)]" aria-hidden="true" />
+                <span>Import .md File</span>
+              </button>
+            )}
+            {onLoadSample && (
+              <button
+                type="button"
+                onClick={onLoadSample}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] whitespace-nowrap"
+              >
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Load Sample Guide</span>
+              </button>
+            )}
+          </div>
         )}
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-[var(--text-muted)]">
+          <span className="font-mono"># Heading</span>
+          <span aria-hidden="true">·</span>
+          <span className="font-mono">**bold**</span>
+          <span aria-hidden="true">·</span>
+          <span className="font-mono">- [ ] task</span>
+          <span aria-hidden="true">·</span>
+          <span className="font-mono">`code`</span>
+        </div>
       </div>
     );
   }

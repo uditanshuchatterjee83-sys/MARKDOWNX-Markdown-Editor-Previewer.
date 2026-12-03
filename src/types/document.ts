@@ -22,7 +22,7 @@ export interface DocumentStats {
   readingTimeLabel: string;
 }
 
-export type SaveStatus = 'saved' | 'saving' | 'unsaved' | 'error';
+export type SaveStatus = 'idle' | 'saved' | 'saving' | 'unsaved' | 'error';
 
 export type ToastType = 'success' | 'error' | 'warning' | 'info';
 
