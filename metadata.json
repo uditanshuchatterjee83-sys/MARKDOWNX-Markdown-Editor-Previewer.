@@ -1,0 +1,6 @@
+{
+  "name": "MARKDOWNX — Markdown Editor & Previewer",
+  "description": "A local-first, distraction-free Markdown editor and live previewer with syntax highlighting, document management, secure HTML sanitization, and multi-format export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

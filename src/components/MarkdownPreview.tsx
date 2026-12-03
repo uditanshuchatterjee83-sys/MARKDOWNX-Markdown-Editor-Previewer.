@@ -1,0 +1,133 @@
+import { AlertTriangle, FileText } from 'lucide-react';
+import { memo, useEffect, useRef } from 'react';
+import {
+  PREVIEW_FONT_STACKS,
+  type PreviewMaxWidth,
+  type PreviewTypography,
+} from '../types/settings';
+
+interface MarkdownPreviewProps {
+  html: string;
+  isEmpty: boolean;
+  parseError?: string;
+  fontSize: number;
+  typography: PreviewTypography;
+  maxWidth: PreviewMaxWidth;
+  onLoadSample?: () => void;
+}
+
+const MAX_WIDTH_CLASSES: Record<PreviewMaxWidth, string> = {
+  comfortable: 'max-w-[68ch]',
+  wide: 'max-w-[88ch]',
+  full: 'max-w-none',
+};
+
+function MarkdownPreviewComponent({
+  html,
+  isEmpty,
+  parseError,
+  fontSize,
+  typography,
+  maxWidth,
+  onLoadSample,
+}: MarkdownPreviewProps) {
+  const articleRef = useRef<HTMLElement | null>(null);
+
+  // Gracefully replace broken image links with informative fallback elements
+  useEffect(() => {
+    const container = articleRef.current;
+    if (!container) {
+      return;
+    }
+
+    const images = Array.from(container.querySelectorAll('img'));
+    const cleanups: Array<() => void> = [];
+
+    const handleBrokenImage = (img: HTMLImageElement) => {
+      if (img.dataset.fallbackApplied === 'true') {
+        return;
+      }
+      img.dataset.fallbackApplied = 'true';
+
+      const fallback = document.createElement('div');
+      fallback.className = 'mdx-image-fallback';
+      fallback.setAttribute('role', 'img');
+      const altText = img.getAttribute('alt') || 'Image unavailable';
+      fallback.setAttribute('aria-label', `Image could not be loaded: ${altText}`);
+      fallback.textContent = `Image unavailable — ${altText}`;
+
+      img.replaceWith(fallback);
+    };
+
+    images.forEach((img) => {
+      if (img.getAttribute('data-blocked-image') === 'true') {
+        handleBrokenImage(img);
+        return;
+      }
+      if (img.complete && img.naturalWidth === 0) {
+        handleBrokenImage(img);
+        return;
+      }
+      const onError = () => handleBrokenImage(img);
+      img.addEventListener('error', onError);
+      cleanups.push(() => img.removeEventListener('error', onError));
+    });
+
+    return () => {
+      cleanups.forEach((fn) => fn());
+    };
+  }, [html]);
+
+  if (isEmpty) {
+    return (
+      <div className="flex h-full flex-col items-center justify-center px-6 py-16 text-center">
+        <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-muted)]">
+          <FileText className="h-5 w-5" aria-hidden="true" />
+        </div>
+        <h2 className="text-base font-semibold text-[var(--text-primary)]">
+          Live Preview
+        </h2>
+        <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
+          Your formatted document appears here in real time as you type Markdown in the editor.
+        </p>
+        {onLoadSample && (
+          <button
+            type="button"
+            onClick={onLoadSample}
+            className="mt-5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)] whitespace-nowrap"
+          >
+            Load Sample Guide
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="px-6 py-7 sm:px-9 sm:py-8">
+      {parseError && (
+        <div
+          role="alert"
+          className="mb-5 flex items-center gap-2.5 rounded-lg border border-amber-300/70 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200"
+        >
+          <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{parseError}</span>
+        </div>
+      )}
+
+      {/* HTML is strictly sanitized via DOMPurify in markdownService.ts */}
+      <article
+        ref={articleRef}
+        aria-label="Rendered Markdown preview"
+        className={`mdx-preview mx-auto ${MAX_WIDTH_CLASSES[maxWidth]}`}
+        style={{
+          fontSize: `${fontSize}px`,
+          fontFamily: PREVIEW_FONT_STACKS[typography],
+        }}
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    </div>
+  );
+}
+
+export const MarkdownPreview = memo(MarkdownPreviewComponent);
